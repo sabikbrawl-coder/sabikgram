@@ -15,8 +15,8 @@ jobs:
       - name: Build .app archive
         run: |
           xcodebuild \
-            -project MyApp.xcodeproj \
-            -scheme MyApp \
+            -project Sabikgram.xcodeproj \
+            -scheme Sabikgram
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -27,7 +27,7 @@ jobs:
       - name: Package .ipa
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/MyApp.app Payload/
+          cp -r build/Build/Products/Release-iphoneos/Sabikgram.app Payload/
           zip -r unsigned.ipa Payload
 
       - name: Upload IPA artifact
